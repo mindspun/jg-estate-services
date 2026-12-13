@@ -981,6 +981,7 @@ function footer() {
 }
 
 function replaceSharedFooter(html) {
+  if (html.includes('<footer class="jge-legal-footer">')) return html;
   const footerStart = html.lastIndexOf("<footer");
   if (footerStart === -1) return html;
   const footerEnd = html.indexOf("</footer>", footerStart);

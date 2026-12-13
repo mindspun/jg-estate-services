@@ -469,6 +469,13 @@ function normalizeDocumentUrls(html) {
   return html;
 }
 
+const businessProfiles = {
+  "Find us on Google": "https://www.google.com/maps/place/JG+Estate+Services/data=!4m2!3m1!1s0x0:0xe362d1c3628b0f91?sa=X&ved=1t:2428&ictx=111",
+  Facebook: "https://www.facebook.com/jgestateservices",
+  Instagram: "https://www.instagram.com/jgestateservices/",
+  LinkedIn: "https://www.linkedin.com/company/jg-estate-services",
+};
+
 function schemaFor(title, description, url, serviceName) {
   const graph = [
     {
@@ -478,6 +485,7 @@ function schemaFor(title, description, url, serviceName) {
       description: "Locally owned junk removal and cleanout company based in West Bend, Wisconsin.",
       url: "https://jgestates.com/",
       telephone: "+1-262-699-0100",
+      sameAs: Object.values(businessProfiles),
       address: { "@type": "PostalAddress", addressLocality: "West Bend", addressRegion: "WI", addressCountry: "US" },
       areaServed: countyData.map(({ name }) => ({ "@type": "AdministrativeArea", name: `${name}, WI` })),
     },
@@ -948,19 +956,24 @@ function replacePricingSection(html) {
 }
 
 function footer() {
+  const profileLinks = Object.entries(businessProfiles).map(([label, url]) =>
+    `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`
+  ).join("");
   return `<footer class="jge-footer">
   <div class="jge-footer-inner">
     <div class="jge-footer-lead">
       <a class="jge-footer-brand" href="index.html" aria-label="JG Estate Services home"><img src="assets/images/a312ab18-de73-4c4c-bccf-325876fccd2b.png" width="286" height="87" alt="JG Estate Services junk removal"></a>
       <p>Junk removal, property cleanouts, and selected light demolition from West Bend across six southeastern Wisconsin counties.</p>
-      <div class="jge-footer-contact"><a href="${phoneHref}">${phoneLabel}</a><a href="mailto:contact@jgestates.com">contact@jgestates.com</a><a href="https://www.google.com/maps/place/JG+Estate+Services/data=!4m2!3m1!1s0x0:0xe362d1c3628b0f91?sa=X&amp;ved=1t:2428&amp;ictx=111" target="_blank" rel="noopener noreferrer">Find us on Google</a></div>
+      <div class="jge-footer-contact"><a href="${phoneHref}">${phoneLabel}</a><a href="mailto:contact@jgestates.com">contact@jgestates.com</a><address>1436 Eder Ln<br>West Bend, WI 53095</address></div>
       <a class="jge-footer-estimate" href="${bookingPath}">Request an estimate <span aria-hidden="true">→</span></a>
     </div>
     <nav class="jge-footer-nav" aria-label="Footer navigation">
       <div><strong>Services</strong><a href="estate-cleanouts.html">Estate cleanouts</a><a href="house-cleanouts.html">House cleanouts</a><a href="commercial-junk-removal.html">Commercial junk removal</a><a href="furniture-removal.html">Furniture removal</a><a href="appliance-removal.html">Appliance removal</a></div>
       <div><strong>Demolition</strong><a href="demolition.html">Demolition overview</a><a href="shed-removal.html">Shed removal</a><a href="hot-tub-removal.html">Hot tub removal</a><a href="interior-demolition.html">Interior tear-outs</a><a href="demolition-debris-removal.html">Debris removal</a></div>
       <div><strong>Service areas</strong><a href="service-areas.html">All service areas</a><a href="washington-county.html">Washington County</a><a href="ozaukee-county.html">Ozaukee County</a><a href="dodge-county.html">Dodge County</a><a href="fond-du-lac-county.html">Fond du Lac County</a><a href="sheboygan-county.html">Sheboygan County</a><a href="waukesha-county.html">Waukesha County</a></div>
-      <div><strong>Company</strong><a href="pricing.html">Pricing</a><a href="about-us.html">About</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></div>
+      <div><strong>Company</strong><a href="pricing.html">Pricing</a><a href="about-us.html">About</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a>
+        <strong class="jge-footer-connect">Connect With Us</strong>${profileLinks}
+      </div>
     </nav>
   </div>
   <div class="jge-footer-bottom"><span>© JG Estate Services · Locally owned in West Bend, Wisconsin</span><span><a href="privacy-policy.html">Privacy policy</a><a href="terms-and-conditions.html">Terms and conditions</a></span></div>

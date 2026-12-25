@@ -1051,7 +1051,7 @@ ${header()}
       <div><p class="jge-eyebrow">Six-county coverage</p><h1>Junk removal across SE Wisconsin</h1><p class="jge-lede">JG Estate Services is based in West Bend and serves Washington, Ozaukee, Dodge, Fond du Lac, Sheboygan, and Waukesha counties. We handle single-item pickups, full property cleanouts, and selected light demolition.</p><div class="jge-actions"><a class="jge-button jge-button-primary" href="${bookingPath}">Request a quote <span aria-hidden="true">↗</span></a><a class="jge-button jge-button-quiet" href="${phoneHref}">Call ${phoneLabel}</a></div></div>
     </section>
     <section class="jge-related">
-      <div><p class="jge-card-kicker">County pages</p><h2>Choose your service area</h2><p>Each county page lists the cities covered and links to useful local service information.</p><a class="jge-text-link" href="/west-bend/">Our home base: West Bend <span aria-hidden="true">→</span></a> <a class="jge-text-link" href="/fond-du-lac/">Fond du Lac <span aria-hidden="true">→</span></a></div>
+      <div><p class="jge-card-kicker">County pages</p><h2>Choose your service area</h2><p>Each county page lists the cities covered and links to useful local service information.</p><a class="jge-text-link" href="/west-bend/">Our home base: West Bend <span aria-hidden="true">→</span></a> <a class="jge-text-link" href="/fond-du-lac/">Fond du Lac <span aria-hidden="true">→</span></a> <a class="jge-text-link" href="/grafton/">Grafton <span aria-hidden="true">→</span></a></div>
       <div class="jge-related-list">${countyLinks}</div>
     </section>
     <section class="jge-content-grid">
@@ -1375,7 +1375,7 @@ for (const data of services) writePage(data.slug, servicePage(data));
 writePage("service-areas", serviceAreasPage());
 for (const data of countyData) writePage(data.slug, countyPage(data));
 // These city pages are written by hand. Do not overwrite them with the shared template.
-const handWrittenCities = new Set(["west-bend", "fond-du-lac"]);
+const handWrittenCities = new Set(["west-bend", "fond-du-lac", "grafton"]);
 for (const [slug, data] of Object.entries(priorityCities)) {
   if (!handWrittenCities.has(slug)) writePage(slug, locationPage(slug, data));
 }

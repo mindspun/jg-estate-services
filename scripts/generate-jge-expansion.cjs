@@ -883,6 +883,7 @@ function replaceHomepageMissionSection(html) {
         <p class="jge-card-kicker">Larger projects</p>
         <h2>More Than Junk Removal</h2>
         <p>Need more than a few items hauled away? We handle complete estate, rental, garage, basement, and property cleanouts, along with selected light demolition projects throughout our service area.</p>
+        <p>Based in West Bend and serving six counties. <a href="/west-bend/">See junk removal in West Bend</a>.</p>
       </div>
       <div class="jge-home-service-grid">
         <a class="jge-home-service-card" href="/estate-cleanouts/"><strong>Estate Cleanouts</strong><span>Clear household contents, furniture, appliances, garage items, and other property contents after a move, sale, or family transition.</span><b aria-hidden="true">↗</b></a>
@@ -1050,7 +1051,7 @@ ${header()}
       <div><p class="jge-eyebrow">Six-county coverage</p><h1>Junk removal across SE Wisconsin</h1><p class="jge-lede">JG Estate Services is based in West Bend and serves Washington, Ozaukee, Dodge, Fond du Lac, Sheboygan, and Waukesha counties. We handle single-item pickups, full property cleanouts, and selected light demolition.</p><div class="jge-actions"><a class="jge-button jge-button-primary" href="${bookingPath}">Request a quote <span aria-hidden="true">↗</span></a><a class="jge-button jge-button-quiet" href="${phoneHref}">Call ${phoneLabel}</a></div></div>
     </section>
     <section class="jge-related">
-      <div><p class="jge-card-kicker">County pages</p><h2>Choose your service area</h2><p>Each county page lists the cities covered and links to useful local service information.</p></div>
+      <div><p class="jge-card-kicker">County pages</p><h2>Choose your service area</h2><p>Each county page lists the cities covered and links to useful local service information.</p><a class="jge-text-link" href="/west-bend/">Our home base: West Bend <span aria-hidden="true">→</span></a></div>
       <div class="jge-related-list">${countyLinks}</div>
     </section>
     <section class="jge-content-grid">
@@ -1373,7 +1374,11 @@ fs.mkdirSync(assetsCss, { recursive: true });
 for (const data of services) writePage(data.slug, servicePage(data));
 writePage("service-areas", serviceAreasPage());
 for (const data of countyData) writePage(data.slug, countyPage(data));
-for (const [slug, data] of Object.entries(priorityCities)) writePage(slug, locationPage(slug, data));
+// These city pages are written by hand. Do not overwrite them with the shared template.
+const handWrittenCities = new Set(["west-bend"]);
+for (const [slug, data] of Object.entries(priorityCities)) {
+  if (!handWrittenCities.has(slug)) writePage(slug, locationPage(slug, data));
+}
 updateAppRoutes([...services.map((item) => item.slug), ...countyData.map((item) => item.slug), ...Object.keys(priorityCities)]);
 updateSitemap([...services.map((item) => item.slug), ...countyData.map((item) => item.slug), ...Object.keys(priorityCities)]);
 updateExistingPages();

@@ -266,3 +266,4 @@ body.home .elementor-42 .elementor-element.elementor-element-1e0dd15{display:non
 .jge-feature-review figcaption{font-size:14px;font-weight:700}
 .jge-open-section+.jge-content-grid{margin-top:52px}
 .jge-area-card{margin-top:24px}
+.jge-local-page .jge-content-card p:not(.jge-card-kicker)+p{margin-top:14px}

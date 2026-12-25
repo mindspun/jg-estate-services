@@ -265,3 +265,5 @@ body.home .elementor-42 .elementor-element.elementor-element-1e0dd15{display:non
 .jge-west-bend .jge-content-card .jge-card-kicker,.jge-west-bend .jge-note-card .jge-card-kicker{margin:0 0 13px;font-size:11px;line-height:1.6;color:#456b17}
 .jge-home-services-copy p a{color:#173c35!important;font-weight:700;text-decoration:underline!important}
 .jge-home-services-copy p+p:not(.jge-card-kicker){margin-top:14px!important}
+.jge-owner-card blockquote{margin:0 0 14px;font-size:16px;line-height:1.6}
+.jge-owner-card blockquote:before{content:"\201C"}.jge-owner-card blockquote:after{content:"\201D"}

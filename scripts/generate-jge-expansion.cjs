@@ -123,7 +123,7 @@ const services = [
     detail: "Common pickups include couches, sectionals, recliners, tables, chairs, beds, mattresses, dressers, bookcases, desks, and shelving. Send a photo and let us know where the item is located.",
     items: ["Couches, sectionals, and chairs", "Tables and desks", "Beds, mattresses, and dressers", "Bookcases and shelving", "Office and rental furniture"],
     noteHeading: "Tight doorways and stairs are fine",
-    note: "If it won’t fit, we’ll make it fit. We take furniture apart, and we can take doors off their hinges or remove stair rails to get it out. Send photos of the item and the path to the truck so we can plan ahead. Usable items may be separated for donation when appropriate.",
+    note: "If it won’t fit, we’ll make it fit. We take furniture apart, and we can take doors off their hinges or remove stair rails to get it out. Then we put your doors and rails back. Send photos of the item and the path to the truck so we can plan ahead. Usable items may be separated for donation when appropriate.",
     related: [["Mattress removal", "mattress-removal.html"], ["Estate cleanouts", "estate-cleanouts.html"], ["House cleanouts", "house-cleanouts.html"], ["Appliance removal", "appliance-removal.html"]],
   },
   {

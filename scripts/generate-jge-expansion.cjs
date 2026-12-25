@@ -964,7 +964,7 @@ function footer() {
     <div class="jge-footer-lead">
       <a class="jge-footer-brand" href="index.html" aria-label="JG Estate Services home"><img src="assets/images/a312ab18-de73-4c4c-bccf-325876fccd2b.png" width="286" height="87" alt="JG Estate Services junk removal"></a>
       <p>Junk removal, property cleanouts, and selected light demolition from West Bend across six southeastern Wisconsin counties.</p>
-      <div class="jge-footer-contact"><a href="${phoneHref}">${phoneLabel}</a><a href="mailto:contact@jgestates.com">contact@jgestates.com</a><address>1436 Eder Ln<br>West Bend, WI 53095</address></div>
+      <div class="jge-footer-contact"><a href="${phoneHref}">${phoneLabel}</a><a href="mailto:contact@jgestates.com">contact@jgestates.com</a><address>West Bend, WI</address></div>
       <a class="jge-footer-estimate" href="${bookingPath}">Request an estimate <span aria-hidden="true">→</span></a>
     </div>
     <nav class="jge-footer-nav" aria-label="Footer navigation">

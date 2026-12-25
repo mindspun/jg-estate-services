@@ -240,7 +240,7 @@ body.home .elementor-42 .elementor-element.elementor-element-1e0dd15{display:non
 .jge-photo-section img{display:block;width:100%;height:480px;object-fit:cover;object-position:20% 40%;border-radius:18px}
 .jge-photo-section h2,.jge-open-section>h2{margin:0 0 18px;font-family:JGEJakarta,Arial,sans-serif;font-size:clamp(2rem,3.4vw,2.9rem);line-height:1.1;letter-spacing:-.05em;color:var(--jge-ink)}
 .jge-photo-section p:not(.jge-card-kicker),.jge-open-section>p:not(.jge-card-kicker){max-width:720px;margin:0;color:var(--jge-muted);font-size:16px;line-height:1.75}
-.jge-photo-section blockquote{margin:0 0 16px;font-size:19px;line-height:1.65;color:var(--jge-ink-deep)}
+.jge-photo-section blockquote{margin:24px 0 14px;padding-top:24px;border-top:1px solid var(--jge-line);font-size:17px;line-height:1.65;color:var(--jge-ink-deep)}
 .jge-photo-section blockquote:before,.jge-review-grid blockquote:before{content:"\201C"}
 .jge-photo-section blockquote:after,.jge-review-grid blockquote:after{content:"\201D"}
 .jge-photo-section cite{display:block;font-size:14px;font-style:normal;font-weight:700}
